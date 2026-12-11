@@ -302,17 +302,27 @@ section h3 {
   margin: 0;
 }
 
+.project-media-grid .project-media-wide {
+  grid-column: 1 / -1;
+}
+
 .project-media-grid img {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center 55%;
 }
 
-.project-media img {
+.project-media img,
+.project-media video {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
+}
+
+.project-media video {
+  aspect-ratio: 16 / 9;
+  background: #111;
 }
 
 .project-media figcaption {

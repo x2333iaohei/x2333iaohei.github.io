@@ -73,7 +73,14 @@
           进行优化，提升定位稳定性与实时处理能力；采用 PPO 强化学习训练机器狗摔倒后的
           自主恢复策略，提升连续探索过程中的运动鲁棒性。
         </p>
-        <p class="tags">FAST-LIO · OctoMap · A* · EGO-Planner · PPO · 四足机器人</p>
+        <p>
+          在此基础上，面向<strong>小黄狗智能科技</strong>的实际落地需求开展四足机器人真机三维自主导航研发，
+          基于 Unitree Go2 与 Livox Mid-360 搭建跨容器定位与导航闭环：融合先验地图鲁棒核 ICP 精定位、
+          几何退化门控与 FAST-LIO2 实时去畸变点云同步，结合八叉树定向安全膨胀、楼梯中心线引导、
+          平地与楼梯步态及速度联动切换，以及前瞻防碰撞安全守卫与局部绕障，已在真实三层教学楼内实现
+          无遥控双向自主上下楼与近距动态行人绕行，并配套浏览器端三维标定与控制台。
+        </p>
+        <p class="tags">FAST-LIO2 · 鲁棒核 ICP · OctoMap · 3D A* · EGO-Planner · PPO · Unitree Go2 · 小黄狗智能科技</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="../assets/quadruped-demo-16-21.gif" alt="四足机器人自主导航、建图与规划演示" loading="lazy" />
@@ -82,6 +89,12 @@
           <figure class="project-media">
             <img src="../assets/quadruped-fall-recovery.webp" alt="四足机器人在仿真环境中摔倒后自主恢复" loading="lazy" />
             <figcaption>基于 PPO 强化学习训练的摔倒后自主恢复功能。</figcaption>
+          </figure>
+          <figure class="project-media project-media-wide">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/quadruped-real-3dnav-poster.jpg" aria-label="Unitree Go2 真机三维自主导航实拍演示">
+              <source src="../assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
+            </video>
+            <figcaption>小黄狗智能科技四足真机三维自主导航实拍演示（4 倍速）：左为无遥控跨楼层自主爬梯，右为走廊近距行人拦截主动绕行与自主下楼。</figcaption>
           </figure>
         </div>
       </article>
@@ -272,7 +285,7 @@
   </main>
 
   <footer>
-    <p>最后更新：2026 年 11 月</p>
+    <p>最后更新：2026 年 12 月</p>
   </footer>
 </body>
 </html>

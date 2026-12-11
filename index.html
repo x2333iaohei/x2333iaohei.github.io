@@ -128,7 +128,20 @@
           after task completion. A PPO-based policy enables autonomous recovery
           after falls, improving motion robustness during continuous exploration.
         </p>
-        <p class="tags">FAST-LIO · OctoMap · A* · EGO-Planner · PPO · Quadruped Robot</p>
+        <p>
+          Building on this pipeline, I conducted real-robot 3D autonomous navigation
+          R&amp;D for <strong>Xiaohuanggou Intelligent Technology</strong> on a
+          Unitree Go2 quadruped equipped with a Livox Mid-360 LiDAR. The real-world
+          stack integrates prior-map robust-kernel ICP localization with geometric
+          degeneracy gating, FAST-LIO2 real-time deskewed point-cloud synchronization,
+          directional OctoMap inflation, staircase centerline guidance with coupled
+          flat/stair gait and speed switching, and a real-time lookahead safety guard
+          with local detour recovery. Deployed in a real three-story building, the
+          system achieves teleoperation-free bidirectional multi-floor traversal and
+          close-range dynamic pedestrian avoidance alongside a web-based 3D calibration
+          and control console.
+        </p>
+        <p class="tags">FAST-LIO2 · Robust ICP · OctoMap · 3D A* · EGO-Planner · PPO · Unitree Go2 · Real-Robot 3D Navigation</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="./assets/quadruped-demo-16-21.gif" alt="Quadruped robot navigation demo showing simulation, mapping, and planning views" loading="lazy" />
@@ -137,6 +150,12 @@
           <figure class="project-media">
             <img src="./assets/quadruped-fall-recovery.webp" alt="Quadruped robot autonomously recovering after a fall in simulation" loading="lazy" />
             <figcaption>Autonomous fall recovery trained with PPO reinforcement learning.</figcaption>
+          </figure>
+          <figure class="project-media project-media-wide">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="./assets/quadruped-real-3dnav-poster.jpg" aria-label="Real-robot 3D autonomous navigation demo on Unitree Go2">
+              <source src="./assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Real-robot 3D autonomous navigation demo for Xiaohuanggou Intelligent Technology (4x speed): multi-floor stair climbing (left) and close-range pedestrian detour with autonomous descent (right).</figcaption>
           </figure>
         </div>
       </article>
@@ -234,6 +253,7 @@
       <h2>News</h2>
       <hr class="sec-rule" />
       <ul class="news-list">
+        <li><span class="news-date">2026.12</span> Completed real-robot 3D multi-floor autonomous navigation R&amp;D for Xiaohuanggou Intelligent Technology on Unitree Go2, achieving teleoperation-free bidirectional three-story traversal and dynamic pedestrian avoidance.</li>
         <li><span class="news-date">2026.08</span> Received the Bronze Award in the Shenzhen Technology University round of the China International College Students’ Innovation Competition (2026) as a team member of the “Zero-Lash Smart Grasping” project.</li>
         <li><span class="news-date">2026.07</span> Started a research assistant / visiting scholar experience at Southern University of Science and Technology on robot olfactory navigation and acoustic navigation.</li>
         <li><span class="news-date">2026.04</span> Developed an integrated quadruped robot autonomy pipeline for 3D mapping, risk-aware planning, hazard-source search and localization, and autonomous return.</li>
@@ -300,7 +320,7 @@
   </main>
 
   <footer>
-    <p>Last updated: November 2026</p>
+    <p>Last updated: December 2026</p>
   </footer>
 </body>
 </html>
