@@ -128,20 +128,7 @@
           after task completion. A PPO-based policy enables autonomous recovery
           after falls, improving motion robustness during continuous exploration.
         </p>
-        <p>
-          Building on this pipeline, I conducted real-robot 3D autonomous navigation
-          R&amp;D for <strong>Xiaohuanggou Intelligent Technology</strong> on a
-          Unitree Go2 quadruped equipped with a Livox Mid-360 LiDAR. The real-world
-          stack integrates prior-map robust-kernel ICP localization with geometric
-          degeneracy gating, FAST-LIO2 real-time deskewed point-cloud synchronization,
-          directional OctoMap inflation, staircase centerline guidance with coupled
-          flat/stair gait and speed switching, and a real-time lookahead safety guard
-          with local detour recovery. Deployed in a real three-story building, the
-          system achieves teleoperation-free bidirectional multi-floor traversal and
-          close-range dynamic pedestrian avoidance alongside a web-based 3D calibration
-          and control console.
-        </p>
-        <p class="tags">FAST-LIO2 · Robust ICP · OctoMap · 3D A* · EGO-Planner · PPO · Unitree Go2 · Real-Robot 3D Navigation</p>
+        <p class="tags">FAST-LIO · OctoMap · A* · EGO-Planner · PPO · Quadruped Robot</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="./assets/quadruped-demo-16-21.gif" alt="Quadruped robot navigation demo showing simulation, mapping, and planning views" loading="lazy" />
@@ -150,12 +137,6 @@
           <figure class="project-media">
             <img src="./assets/quadruped-fall-recovery.webp" alt="Quadruped robot autonomously recovering after a fall in simulation" loading="lazy" />
             <figcaption>Autonomous fall recovery trained with PPO reinforcement learning.</figcaption>
-          </figure>
-          <figure class="project-media project-media-wide">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="./assets/quadruped-real-3dnav-poster.jpg" aria-label="Real-robot 3D autonomous navigation demo on Unitree Go2">
-              <source src="./assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Real-robot 3D autonomous navigation demo for Xiaohuanggou Intelligent Technology (4x speed): multi-floor stair climbing (left) and close-range pedestrian detour with autonomous descent (right).</figcaption>
           </figure>
         </div>
       </article>
@@ -192,6 +173,36 @@
     <section id="experience">
       <h2>Experience</h2>
       <hr class="sec-rule" />
+      <div class="entry-row">
+        <div class="company-logo">
+          <img src="./assets/xiaohuanggou-logo.png" alt="Shenzhen Xiaohuanggou Intelligent Technology Co., Ltd. logo" />
+        </div>
+        <div class="entry-body">
+          <h3>Shenzhen Xiaohuanggou Intelligent Technology Co., Ltd.</h3>
+          <p><strong>Lead R&amp;D Engineer, 3D Navigation</strong></p>
+          <p>
+            Leading real-robot 3D autonomous navigation R&amp;D on a Unitree Go2
+            quadruped equipped with a Livox Mid-360 LiDAR, serving clients across
+            Shenzhen, Beijing, Shandong, Hong Kong, and Dubai. The deployed stack
+            integrates prior-map robust-kernel ICP localization with geometric
+            degeneracy gating, FAST-LIO2 real-time deskewed point-cloud
+            synchronization, directional OctoMap inflation, staircase centerline
+            guidance with coupled flat/stair gait and speed switching, and a
+            real-time lookahead safety guard with local detour recovery. Verified
+            in a real three-story building, the system achieves teleoperation-free
+            bidirectional multi-floor traversal and close-range dynamic pedestrian
+            avoidance alongside a web-based 3D calibration and control console.
+          </p>
+          <p class="entry-meta">2026 - Present</p>
+          <figure class="project-media experience-media">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="./assets/quadruped-real-3dnav-poster.jpg" aria-label="Real-robot 3D autonomous navigation demo on Unitree Go2">
+              <source src="./assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Real-robot 3D autonomous navigation demo for Xiaohuanggou Intelligent Technology (4x speed): multi-floor stair climbing (left) and close-range pedestrian detour with autonomous descent (right).</figcaption>
+          </figure>
+        </div>
+      </div>
+
       <div class="entry-row">
         <div class="entry-logo university-seal">
           <img src="./assets/sustech-logo.png" alt="Southern University of Science and Technology logo" />
