@@ -167,9 +167,9 @@
         <p class="entry-meta">2026.04 - 至今 · 项目负责人</p>
         <p class="pub-title">四足机器人三维未知环境自主探索与危险源搜索</p>
         <p>
-          构建面向三维未知环境的四足机器人自主探索与危险源搜索系统，实现自主建图、可通行性与风险代价地图构建、全局与局部路径规划、危险源搜索识别与定位及任务完成后自主返航。系统集成 FAST-LIO、OctoMap、3D A* 与 EGO-Planner 等模块，针对长走廊、弱纹理与几何退化场景中的位姿漂移与定位数据积压问题对 FAST-LIO 链路进行优化，提升定位稳定性与实时处理能力；采用 PPO 强化学习训练机器狗摔倒后自主恢复策略，提升连续探索过程中的运动鲁棒性。
+          构建面向三维未知环境的四足机器人自主探索与危险源搜索系统，实现自主建图、可通行性与风险代价地图构建、全局与局部路径规划、危险源搜索识别与定位及任务完成后自主返航。系统集成 FAST-LIO2、iSAM2、OctoMap、3D A* 与 EGO-Planner 等模块，针对长走廊、弱纹理与几何退化场景采用 FAST-LIO2 前端接 iSAM2 因子图后端优化定位链路，解决位姿漂移与定位数据积压问题，提升定位稳定性与实时处理能力；采用 PPO 强化学习训练机器狗摔倒后自主恢复策略，提升连续探索过程中的运动鲁棒性。
         </p>
-        <p class="tags">FAST-LIO · OctoMap · 3D A* · EGO-Planner · PPO · Quadruped Robot</p>
+        <p class="tags">FAST-LIO2 · iSAM2 · OctoMap · 3D A* · EGO-Planner · PPO · Quadruped Robot</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="../assets/quadruped-demo-16-21.gif" alt="四足机器人自主导航、建图与规划演示" loading="lazy" />
@@ -220,7 +220,7 @@
           <h3>深圳市小黄狗智能科技有限公司</h3>
           <p><strong>3D 导航业务总研发工程师</strong></p>
           <p>
-            负责四足机器人真机三维自主导航全栈研发与商业化落地，客户遍及深圳、北京、山东、香港、迪拜等地。基于 Unitree Go2 与前倾 Livox Mid-360 搭建 ROS 2 / ROS 1 Docker 跨容器定位与导航闭环：针对长走廊与几何退化场景，融合先验地图 Huber 鲁棒核 ICP 精定位、Hessian 退化门控与 FAST-LIO2 实时去畸变点云同步；分离定位底图与 OctoMap 定向安全膨胀规划图，保护窄门通行并拓宽走廊净距；结合 3D A* 地面支撑约束与楼梯中心线引导、平地与楼梯步态速度联动切换，以及 20 Hz LiDAR 安全守卫与局部绕障，并配套 Web 端 3D 标定与控制台。
+            负责四足机器人真机三维自主导航全栈研发与商业化落地，客户遍及深圳、北京、山东、香港、迪拜等地。基于 Unitree Go2 与前倾 Livox Mid-360 搭建 ROS 2 / ROS 1 Docker 跨容器定位与导航闭环：针对长走廊与几何退化场景，采用 FAST-LIO2 前端接 iSAM2 因子图后端，融合先验地图 Huber 鲁棒核 ICP 精定位与 Hessian 退化门控；分离定位底图与 OctoMap 定向安全膨胀规划图，保护窄门通行并拓宽走廊净距；结合 3D A* 地面支撑约束与楼梯中心线引导、平地与楼梯步态速度联动切换，以及 20 Hz LiDAR 安全守卫与局部绕障，并配套 Web 端 3D 标定与控制台。
           </p>
           <p>
             <strong>实测成果：</strong>在真实三层教学楼高差 12.76 m、6 段折返楼梯中实现无遥控双向自主上下楼，上行 167.2 s、下行 155.0 s 并完成走廊近距行人主动绕行；梯内横向偏移降约 66%，单梯重规划降 80%，Gazebo 8 组跨层与窄门用例全通过且误差 4.5–6.5 cm。
@@ -363,7 +363,7 @@
       <hr class="sec-rule" />
       <ul class="compact-list">
         <li><strong>机器人软件与平台：</strong>ROS 1 Noetic、ROS 2 Humble、Docker 跨容器部署、Gazebo、Ignition Gazebo、Isaac Sim、Habitat-Sim；Unitree Go2、Livox Mid-360、Odin1 RGB-D、地瓜派 RDK X5 BPU。</li>
-        <li><strong>算法方向：</strong>实时 2DGS / 3DGS 主动建图、FAST-LIO2、Robust ICP、OctoMap、3D A*、EGO-Planner、DWA、PPO 强化学习、INT8 YOLOv8、OpenCV、多传感器融合。</li>
+        <li><strong>算法方向：</strong>LiDAR SLAM、FAST-LIO2、iSAM2、Robust ICP、实时 2DGS / 3DGS 主动建图、OctoMap、3D A*、EGO-Planner、DWA、PPO 强化学习、INT8 YOLOv8、OpenCV、多传感器融合。</li>
         <li><strong>编程与工程：</strong>C++17、Python、PyTorch、CUDA、Linux、Web 端 3D 可视化交互、STM32 基础、Sim-to-Real 系统集成。</li>
       </ul>
     </section>
@@ -386,7 +386,7 @@
       <h2>联系方式</h2>
       <hr class="sec-rule" />
       <p>
-        正在寻找机器人算法、ROS 开发、自主导航、运动控制、感知决策等方向的实习、科研助理及项目合作机会。
+        正在寻找激光 SLAM、ROS 开发、自主导航、感知决策与 3DGS 重建等方向的实习、全职及项目合作机会。
       </p>
       <p>邮箱：<a href="mailto:xhhuniverse@gmail.com">xhhuniverse@gmail.com</a></p>
     </section>

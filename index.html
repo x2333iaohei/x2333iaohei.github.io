@@ -234,16 +234,16 @@
         <p class="pub-title">Quadruped Robot Autonomous Exploration and Hazard-Source Search</p>
         <p>
           Developing a quadruped robot system for autonomous exploration and
-          hazard-source search in 3D unknown environments, integrating FAST-LIO
-          mapping, OctoMap traversability and risk-cost mapping, 3D A* global
-          planning, and EGO-Planner local trajectory optimization. Optimized the
-          FAST-LIO localization pipeline to address long-corridor, low-texture,
-          and geometric-degeneracy drift and localization-data backlog; covers
-          hazard-source search, recognition, localization, and autonomous return,
-          with a PPO policy for autonomous fall recovery during continuous
-          exploration.
+          hazard-source search in 3D unknown environments, integrating FAST-LIO2
+          and iSAM2 SLAM, OctoMap traversability and risk-cost mapping, 3D A*
+          global planning, and EGO-Planner local trajectory optimization.
+          Coupled a FAST-LIO2 front-end with an iSAM2 factor-graph back-end to
+          address long-corridor, low-texture, and geometric-degeneracy drift and
+          localization-data backlog; covers hazard-source search, recognition,
+          localization, and autonomous return, with a PPO policy for autonomous
+          fall recovery during continuous exploration.
         </p>
-        <p class="tags">FAST-LIO · OctoMap · 3D A* · EGO-Planner · PPO · Quadruped Robot</p>
+        <p class="tags">FAST-LIO2 · iSAM2 · OctoMap · 3D A* · EGO-Planner · PPO · Quadruped Robot</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="./assets/quadruped-demo-16-21.gif" alt="Quadruped robot navigation demo showing simulation, mapping, and planning views" loading="lazy" />
@@ -301,9 +301,9 @@
             with a tilted Livox Mid-360 LiDAR, serving clients across Shenzhen,
             Beijing, Shandong, Hong Kong, and Dubai. Built a ROS 2 / ROS 1
             Docker cross-container localization and navigation loop addressing
-            long-corridor and geometric degeneracy via prior-map Huber
-            robust-kernel ICP, Hessian degeneracy gating, and FAST-LIO2
-            real-time deskewed point-cloud synchronization; decoupled clean
+            long-corridor and geometric degeneracy with a FAST-LIO2 front-end
+            coupled to an iSAM2 factor-graph back-end, prior-map Huber
+            robust-kernel ICP, and Hessian degeneracy gating; decoupled clean
             localization maps from directional OctoMap inflation to preserve
             narrow doorways, paired with 3D A* staircase centerline guidance,
             coupled flat/stair gait switching, a 20 Hz LiDAR-only safety guard
@@ -425,7 +425,7 @@
       <hr class="sec-rule" />
       <ul class="compact-list">
         <li><strong>Robot software &amp; platforms:</strong> ROS 1 Noetic, ROS 2 Humble, Docker cross-container deployment, Gazebo, Ignition Gazebo, Isaac Sim, Habitat-Sim, Unitree Go2, Livox Mid-360, Odin1 RGB-D, RDK X5 BPU.</li>
-        <li><strong>Algorithms:</strong> Real-time 2DGS / 3DGS active mapping, FAST-LIO2, Robust ICP, OctoMap, 3D A*, EGO-Planner, DWA, PPO reinforcement learning, INT8 YOLOv8, OpenCV, multi-sensor fusion.</li>
+        <li><strong>Algorithms:</strong> LiDAR SLAM, FAST-LIO2, iSAM2, Robust ICP, real-time 2DGS / 3DGS active mapping, OctoMap, 3D A*, EGO-Planner, DWA, PPO reinforcement learning, INT8 YOLOv8, OpenCV, multi-sensor fusion.</li>
         <li><strong>Programming &amp; systems:</strong> C++17, Python, PyTorch, CUDA, Linux, Web 3D visualization console, STM32 basics, Sim-to-Real hardware integration.</li>
       </ul>
     </section>
@@ -449,9 +449,9 @@
       <h2>Contact</h2>
       <hr class="sec-rule" />
       <p>
-        I am open to robotics research assistant and internship opportunities
-        related to ROS development, navigation algorithms, motion control,
-        perception, and decision-making for robotic systems.
+        I am open to internship, full-time, and collaboration opportunities in
+        LiDAR SLAM, ROS development, autonomous navigation, perception &amp;
+        decision-making, and 3DGS reconstruction.
       </p>
       <p>Email: <a href="mailto:xhhuniverse@gmail.com">xhhuniverse@gmail.com</a></p>
     </section>
