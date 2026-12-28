@@ -40,8 +40,8 @@
           跨楼层自主导航、SLAM、路径规划、多传感器感知、运动控制与 Sim-to-Real 部署。
         </p>
         <p>
-          目前推进四足机器人跨楼层实时 Active 2DGS 主动建图研究与商用级三层楼三维导航落地，并完成基于
-          RDK X5 BPU 的纯单目视觉规划实车系统（获 2026 AIC 全国总决赛三等奖）；曾在南方科技大学开展机器人嗅觉与
+          目前推进四足机器人跨楼层实时 Active 2DGS 主动建图研究与三层楼三维自主导航落地，并完成基于
+          RDK X5 BPU 的纯单目视觉规划实车系统，获 2026 AIC 全国总决赛三等奖；曾在南方科技大学开展机器人嗅觉与
           声学导航研究，并具有水下 ROV、无人物流车及服务机器人企业实习经历。
         </p>
         <p>
@@ -65,45 +65,55 @@
       <hr class="sec-rule" />
 
       <article class="pub-item">
-        <p class="entry-meta">2026.11 - 至今 · 课题负责人 / 第一作者（IROS 2027 / IEEE RA-L 准备投稿）</p>
+        <p class="entry-meta">2026.11 - 至今 · 课题负责人 / 第一作者 · IROS 2027 / IEEE RA-L 准备投稿</p>
         <p class="pub-title">未知多层楼宇实时跨楼层 Active 2DGS 主动建图与自主探索</p>
         <p>
-          面向无先验地图的多层室内场景，研发四足机器人实时跨楼层主动二维高斯泼溅（Active 2DGS）建图与探索系统。
-          在 6 栋 MP3D 多层场景（39 局全量 + 五方法 200+ 局只读公平审计）中，将核心 5 栋全楼层到达率由同期 SOTA
-          （ActiveSplat / TRACE）的 0% 提升至 86.7%，250 步精修 PSNR 达 21.95 dB（领先最强基线 +8.58 dB），
-          2 cm TSDF Ref F5 达 65.46%；峰值显存仅 1.80 GB，实现控制环 40.2 Hz（25.2 ms）与全闭环 4.0 Hz 实时运行。
-          面向 Unitree Go2 + 固定 -15° Odin1 真机统一部署，提出 GPU 向量化单调斜坡楼梯判别器，在实机 7 楼落地玻璃窗台
-          将假楼梯误判（中位 R²=0.526、RMS=16.4 cm）100% 清零，同时 100% 保留真实 3.9 m 双层楼梯连通
-          （R²=0.908、RMS=6.0 cm）；Dev 9 局统一复验跨层保持 9/9（100%），碰撞率下降 17.9%、在线楼梯噪点下降 50.7%、
-          探索路径缩短 15.2 m。
+          面向无先验地图的多层室内场景，研发四足机器人实时跨楼层主动二维高斯泼溅 Active 2DGS 与拓扑探索闭环系统。
+          面向 Unitree Go2 与固定 -15° Odin1 真机统一部署，提出 GPU 向量化单调斜坡楼梯判别器，消除落地窗台与家具噪点引发的假楼梯误判。
+        </p>
+        <p>
+          <strong>关键指标：</strong>在 6 栋 MP3D 多层场景五方法公平基准中，核心 5 栋全楼层到达率达到 86.7%，同期基线 ActiveSplat 与 TRACE 均为 0%；
+          精修 PSNR 达到 21.95 dB，领先最强基线 8.58 dB；峰值显存仅 1.80 GB，控制环稳定运行于 40 Hz；实机验证将窗台假楼梯误判清零并完整保留真实双层楼梯连通。
         </p>
         <p class="tags">Active 2DGS · Tomogram · 跨楼层探索 · PyTorch/CUDA · Unitree Go2 · Odin1</p>
       </article>
 
       <article class="pub-item">
         <p class="entry-meta">2026.11 - 2026.12 · 核心算法与控制成员 · 全国三等奖</p>
-        <p class="pub-title">2026 AIC 智能车视觉规划赛全国总决赛（纯单目 + RDK X5 BPU 实车系统）</p>
+        <p class="pub-title">2026 AIC 智能车视觉规划赛全国总决赛 · 纯单目与 RDK X5 BPU 实车系统</p>
         <p>
-          针对无激光雷达、无深度相机、仅靠单颗前视单目摄像头的阿克曼实车赛道约束，基于地瓜派 RDK X5（10 TOPS BPU）
-          与 ROS 2 Humble 搭建异步异构系统：C++17 视觉双带预瞄循迹与米制地面单应性包络避障主循环稳定 30 Hz，
-          INT8 量化 YOLOv8s 6 头数字识别下沉 BPU 并行推理，并通过五级 CmdMux 总线优先级仲裁与切控平滑器消除抢舵。
-          解决彩字误报红障、深蓝数字遮挡白路、窄弯后轮扫线与 T 口并线难题，冻结岔路图 F5（巡航 0.74 m/s）与环岛图
-          V18（巡航 0.67 m/s）双图实车方案，完成全流程稳定闯关并获全国总决赛三等奖。
+          在无激光雷达与深度相机的约束下，基于地瓜派 RDK X5 与 ROS 2 Humble 搭建阿克曼实车系统，将 C++17 视觉循迹与米制地面单应性避障主循环和
+          BPU INT8 YOLOv8s 数字识别异步解耦，并通过五级 CmdMux 总线优先级仲裁消除多模块抢舵。
+        </p>
+        <p>
+          <strong>关键成果：</strong>攻克彩字误报红障、深蓝数字遮挡白路、窄弯后轮扫线与 T 口并线难题，主循环稳定在 30 Hz，
+          岔路图与环岛图实车巡航速度分别达到 0.74 m/s 与 0.67 m/s，获全国总决赛三等奖。
         </p>
         <p class="tags">ROS 2 Humble · C++17 · RDK X5 BPU · INT8 YOLOv8s · 米制单应性避障 · CmdMux</p>
       </article>
 
       <article class="pub-item">
-        <p class="entry-meta">2026.04 - 2026.10 · 项目负责人</p>
-        <p class="pub-title">四足机器人三维未知环境自主探索与危险源搜索</p>
+        <p class="entry-meta">2026.04 - 至今 · 项目负责人</p>
+        <p class="pub-title">四足机器人三维跨楼层自主导航与未知环境探索系统</p>
         <p>
-          构建面向三维未知环境的四足机器人自主探索与危险源搜索系统，实现自主建图、可通行性与风险代价地图构建、
-          全局及局部路径规划、危险源搜索识别与定位及任务完成后自主返航。系统集成 FAST-LIO、OctoMap、A* 与
-          EGO-Planner 等模块，针对几何退化位姿漂移与定位数据积压对 FAST-LIO 进行优化，并开展风险/遮挡/失败感知前沿探索研究
-          （OINET 40 组配对实验在覆盖率持平下路径缩短 26.7%、重规划减少 40%、近障暴露由 76.94% 降至 21.63%）；
-          采用 PPO 强化学习训练机器狗摔倒后自主恢复策略，提升连续探索运动鲁棒性。
+          围绕 Unitree Go2 四足机器人，一体化研发多层建筑三维自主导航与未知环境探索系统。基于前倾 Livox Mid-360
+          搭建 ROS 2 与 ROS 1 跨容器框架，融合 FAST-LIO2 点云去畸变、Huber 鲁棒核先验定位与海森退化门控，实现洁净定位底图与
+          安全膨胀规划图分离并在保护窄门通行的前提下拓宽走廊净距；在三维 A* 中嵌入地面支撑约束与楼梯居中引导，将 EGO-Planner
+          轨迹平滑与 20 Hz 纯激光静态减除安全守卫解耦，支持无相机迎面避人、内存临时绕行与进梯前步态自动切换，并同步完成未知环境
+          风险感知前沿探索及 PPO 摔倒自主恢复策略。该导航方案配套浏览器端三维标定控制台，并作为技术合作方案支撑深圳市小黄狗智能科技有限公司对外项目演示。
         </p>
-        <p class="tags">FAST-LIO · OctoMap · 风险感知前沿 · A* · EGO-Planner · PPO</p>
+        <p>
+          <strong>关键实测成果：</strong>在垂直高差 12.76 m、包含 6 段折返楼梯的真实三层教学楼中实现无遥控双向自主上下楼，实拍上行耗时 167.2 s、下行耗时 155.0 s，
+          并完成走廊迎面行人绕行；6 段楼梯居中横向偏移降低约 66%，单梯段重规划减少 80%，Gazebo 8 组跨层与窄门用例全部到达且终点误差在 4.5 至 6.5 cm 之间；
+          在 OINET 40 组稀疏探索对照实验中路径缩短 26.7%、近障暴露由 76.94% 降至 21.63%。
+        </p>
+        <p class="tags">Unitree Go2 · Livox Mid-360 · FAST-LIO2 · 鲁棒 ICP · OctoMap · 3D A* · EGO-Planner · PPO</p>
+        <figure class="project-media experience-media">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/quadruped-real-3dnav-poster.jpg" aria-label="Unitree Go2 真机三维自主导航实拍演示">
+            <source src="../assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Unitree Go2 真机三维跨楼层自主导航 4 倍速实拍演示：左侧为无遥控跨楼层自主爬梯，右侧为走廊近距行人拦截主动绕行与自主下楼。</figcaption>
+        </figure>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="../assets/quadruped-demo-16-21.gif" alt="四足机器人自主导航、建图与规划演示" loading="lazy" />
@@ -145,36 +155,6 @@
     <section id="experience">
       <h2>科研与实践经历</h2>
       <hr class="sec-rule" />
-      <div class="entry-row">
-        <div class="company-logo">
-          <img src="../assets/xiaohuanggou-logo.png" alt="深圳市小黄狗智能科技有限公司标志" />
-        </div>
-        <div class="entry-body">
-          <h3>深圳市小黄狗智能科技有限公司</h3>
-          <p><strong>3D 导航业务总研发工程师</strong></p>
-          <p>
-            负责四足机器人真机三维自主导航全栈研发与商业化落地，客户遍及深圳、北京、山东、香港、迪拜等地。
-            基于 Unitree Go2 与前倾 +13.0° Livox Mid-360（10 Hz）及同步 200 Hz IMU，搭建 ROS 2→ROS 1
-            零拷贝跨容器点云中继与 25 Hz（0.70 s 过期静默）位姿桥接；融合 FAST-LIO2 去畸变、Slerp 掉帧时间锚定与
-            0.15 m Huber 鲁棒核 ICP 先验定位，引入对角归一化 6×6 海森退化防御（≥10⁻⁴）与连续 8 帧失锁熔断。
-            离线构建 732,730 点九分区定位底图，并通过八叉树叶节点全展开（712,300→824,216 个 10 cm 基础格，找回
-            111,916 个漏检格，+15.7%）与垂向零增长定向膨胀（863,710 规划格，完整保留二层窄门 A）实现双图分离；
-            3D A* 嵌入双圆柱机身包络与梯内 80% 端头渐隐居中引导，使全 6 段楼梯平均横向偏移上行降 66.0%（7.27→2.47 cm）、
-            下行降 66.5%（5.66→1.90 cm），走廊墙侧净距由 41 cm 拓宽至 74–77 cm，窄门高危贴近率由 46.5% 降至 20.0%，
-            单梯段重规划次数减少 80%（15→3 次）。解耦 EGO-Planner 与 20 Hz 静态减除（0.13 m）纯激光安全守卫，支持
-            0.25 s 内存临时绕行、进梯前 2.50 m 预切 ClassicWalk 步态与 50 Hz / 0.35 s 底层超时保护。在真实 3 层教学楼
-            （高差 12.76 m、6 段折返梯、85.68 / 85.39 m 路线）实现无遥控实拍上行 167.2 s、下行 155.0 s（水平到点误差 ≤0.25 m）
-            与二层长廊纯激光迎面避人，Gazebo 8 组用例 100%（8/8）到达（终点误差 4.5–6.5 cm），并配套浏览器端三维标定与控制台。
-          </p>
-          <p class="entry-meta">2026 - 至今</p>
-          <figure class="project-media experience-media">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/quadruped-real-3dnav-poster.jpg" aria-label="Unitree Go2 真机三维自主导航实拍演示">
-              <source src="../assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
-            </video>
-            <figcaption>小黄狗智能科技四足真机三维自主导航实拍演示（4 倍速）：左为无遥控跨楼层自主爬梯，右为走廊近距行人拦截主动绕行与自主下楼。</figcaption>
-          </figure>
-        </div>
-      </div>
 
       <div class="entry-row">
         <div class="entry-logo university-seal">
@@ -303,9 +283,9 @@
       <h2>专业技能</h2>
       <hr class="sec-rule" />
       <ul class="compact-list">
-        <li><strong>机器人软件与平台：</strong>ROS 1 (Noetic) / ROS 2 (Humble)、Docker 双容器跨版本部署、Gazebo / Ignition Gazebo、Isaac Sim、Habitat-Sim；Unitree Go2、Livox Mid-360、Odin1 RGB-D、地瓜派 RDK X5 BPU。</li>
-        <li><strong>算法方向：</strong>实时 2DGS/3DGS 主动建图、FAST-LIO2、鲁棒 ICP、OctoMap/Tomogram、3D A* / EGO-Planner / DWA、PPO 强化学习、INT8 YOLOv8、OpenCV、多传感器融合。</li>
-        <li><strong>编程与工程：</strong>C++17、Python、PyTorch / CUDA、Linux、STM32 基础、仿真到实物系统集成。</li>
+        <li><strong>机器人软件与平台：</strong>ROS 1 Noetic、ROS 2 Humble、Docker 双容器跨版本部署、Gazebo、Ignition Gazebo、Isaac Sim、Habitat-Sim；Unitree Go2、Livox Mid-360、Odin1 RGB-D、地瓜派 RDK X5 BPU。</li>
+        <li><strong>算法方向：</strong>实时 2DGS / 3DGS 主动建图、FAST-LIO2、鲁棒 ICP、OctoMap、Tomogram、3D A*、EGO-Planner、DWA、PPO 强化学习、INT8 YOLOv8、OpenCV、多传感器融合。</li>
+        <li><strong>编程与工程：</strong>C++17、Python、PyTorch、CUDA、Linux、STM32 基础、仿真到实物系统集成。</li>
       </ul>
     </section>
 
@@ -313,7 +293,7 @@
       <h2>荣誉与证书</h2>
       <hr class="sec-rule" />
       <ul class="awards-list">
-        <li><span>2026 AIC 智能车视觉规划赛全国总决赛三等奖（核心算法与控制成员）</span><span class="award-year">2026.12</span></li>
+        <li><span>2026 AIC 智能车视觉规划赛全国总决赛三等奖 · 核心算法与控制成员</span><span class="award-year">2026.12</span></li>
         <li><span>中国国际大学生创新大赛（2026）深圳技术大学校内赛铜奖 — “零隙智抓—基于空程传动与 Semi-Peaucellier 机构的直线平夹自适应机器人手”（团队成员） <a href="../assets/zero-lash-2026-bronze.pdf">[证书]</a></span><span class="award-year">2026.08</span></li>
         <li><span>睿抗机器人开发者大赛（RAICOM）全国总决赛智能侦察赛项一等奖（队长） <a href="../assets/raicom-2025-first-prize.jpg">[证书]</a></span><span class="award-year">2025</span></li>
         <li><span>第二十七届中国机器人及人工智能大赛全国总决赛机器人任务挑战赛（无人机空地协同）三等奖 <a href="../assets/craic-2025-third-prize.pdf">[证书]</a></span><span class="award-year">2025</span></li>
