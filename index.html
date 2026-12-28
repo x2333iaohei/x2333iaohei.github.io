@@ -119,19 +119,95 @@
         <p class="entry-meta">2026.11 - Present · Lead Researcher / First Author · IROS 2027 / IEEE RA-L in prep</p>
         <p class="pub-title">Cross-Floor Real-Time Active 2DGS Mapping and Autonomous Exploration</p>
         <p>
-          Building a mapless cross-floor real-time Active 2DGS and topological
-          exploration system for unknown multi-story buildings; designed a
-          GPU-vectorized monotonic ramp-fit stair verifier for Unitree Go2 with
-          Odin1 to eliminate false stairs from windows and clutter.
+          Building a mapless cross-floor real-time Active 2DGS mapping and
+          autonomous exploration system for unknown multi-story buildings, with
+          real-robot cross-floor validation on Unitree Go2 and Odin1 eliminating
+          false stair detections from floor-to-ceiling windows and clutter while
+          retaining 100% real 2-floor stair connectivity.
         </p>
         <p>
-          <strong>Key metrics:</strong> 86.7% Core-5 all-floor completion
-          across 6 MP3D scenes versus 0% for ActiveSplat and TRACE, 21.95 dB
-          refined PSNR outperforming the best baseline by 8.58 dB, 1.80 GB peak
-          VRAM, and a 40 Hz control loop; real-robot tests eliminated false
-          window stairs while retaining 100% real 2-floor stair connectivity.
+          <strong>Key metrics:</strong> Compared against Tsinghua AIR &amp;
+          BIT's IEEE RA-L 2025 ActiveSplat, HKU's RSS 2025 GauSS-MI, and JHU
+          &amp; UPenn's TRACE across 6 MP3D multi-floor scenes, reaching 86.7%
+          Core-5 all-floor completion, 21.95 dB PSNR outperforming the best
+          baseline by 8.58 dB, 1.80 GB peak VRAM, and a 40 Hz control loop.
         </p>
-        <p class="tags">Active 2DGS · Tomogram · Multi-Floor Exploration · PyTorch/CUDA · Unitree Go2 · Odin1</p>
+        <div class="bench-table-wrap">
+          <table class="bench-table" aria-label="MP3D multi-floor Active 2DGS benchmark comparison">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>All-Floor ↑</th>
+                <th>NC&lt;5cm ↑</th>
+                <th>PSNR ↑</th>
+                <th>SSIM ↑</th>
+                <th>Depth L1 ↓</th>
+                <th>Hole ↓</th>
+                <th>TSDF F5 ↑</th>
+                <th>VRAM ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bench-ours">
+                <td><strong>Ours · 120°/6m</strong><span class="bench-sub">Fixed forward-view rig</span></td>
+                <td><strong>86.67%</strong></td>
+                <td><strong>79.99%</strong></td>
+                <td><strong>21.95 dB</strong></td>
+                <td><strong>0.691</strong></td>
+                <td><strong>17.08 cm</strong></td>
+                <td>9.07%</td>
+                <td><strong>65.46%</strong></td>
+                <td>1.80 GB</td>
+              </tr>
+              <tr class="bench-ours">
+                <td><strong>Ours · 90°/4m</strong><span class="bench-sub">Matched baseline FOV &amp; range</span></td>
+                <td><strong>86.67%</strong></td>
+                <td>75.09%</td>
+                <td>21.73 dB</td>
+                <td>0.688</td>
+                <td>18.99 cm</td>
+                <td><strong>8.40%</strong></td>
+                <td>62.54%</td>
+                <td>1.77 GB</td>
+              </tr>
+              <tr>
+                <td>ActiveSplat<span class="bench-sub">Tsinghua AIR &amp; BIT · IEEE RA-L 2025</span></td>
+                <td>0.00%</td>
+                <td>42.13%</td>
+                <td>13.37 dB</td>
+                <td>0.417</td>
+                <td>59.08 cm</td>
+                <td>31.17%</td>
+                <td>37.98%</td>
+                <td>3.81 GB</td>
+              </tr>
+              <tr>
+                <td>GauSS-MI<span class="bench-sub">HKU · RSS 2025</span></td>
+                <td>23.33%</td>
+                <td>42.30%</td>
+                <td>11.84 dB</td>
+                <td>0.568</td>
+                <td>72.38 cm</td>
+                <td>38.10%</td>
+                <td>17.07%</td>
+                <td><strong>1.09 GB</strong></td>
+              </tr>
+              <tr>
+                <td>TRACE<span class="bench-sub">JHU &amp; UPenn · arXiv 2026</span></td>
+                <td>0.00%</td>
+                <td>31.32%</td>
+                <td>11.66 dB</td>
+                <td>0.316</td>
+                <td>81.81 cm</td>
+                <td>53.43%</td>
+                <td>40.23%</td>
+                <td>3.05 GB</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="bench-caption">Unified Core-5 MP3D multi-floor benchmark across 30 runs under whole-building unseen views and 2 cm TSDF metrics with a 40 Hz control loop. Algorithmic details and code will be released upon submission.</p>
+        </div>
+        <p class="tags">Active 2DGS · Multi-Floor Exploration · PyTorch / CUDA · Unitree Go2 · Odin1</p>
       </article>
 
       <article class="pub-item">
@@ -154,31 +230,19 @@
 
       <article class="pub-item">
         <p class="entry-meta">2026.04 - Present · Project Lead</p>
-        <p class="pub-title">Quadruped 3D Multi-Floor Autonomous Navigation &amp; Unknown-Environment Exploration</p>
+        <p class="pub-title">Quadruped Robot Autonomous Exploration and Hazard-Source Search</p>
         <p>
-          Built a cross-container ROS 2 / ROS 1 stack on Unitree Go2 with a
-          tilted Livox Mid-360, combining FAST-LIO2 deskewing, Huber
-          robust-kernel prior localization, Hessian degeneracy gating, dual-map
-          separation with narrow-doorway protection, 3D A* staircase centering,
-          a decoupled 20 Hz LiDAR-only safety guard with stair-gait switching,
-          and PPO fall recovery. Delivered a web 3D console supporting Shenzhen
-          Xiaohuanggou Intelligent Technology Co., Ltd., serving clients across
-          Shenzhen, Beijing, Shandong, Hong Kong, and Dubai.
+          Developing a quadruped robot system for autonomous exploration and
+          hazard-source search in 3D unknown environments, integrating FAST-LIO
+          mapping, OctoMap traversability and risk-cost mapping, 3D A* global
+          planning, and EGO-Planner local trajectory optimization. Optimized the
+          FAST-LIO localization pipeline to address long-corridor, low-texture,
+          and geometric-degeneracy drift and localization-data backlog; covers
+          hazard-source search, recognition, localization, and autonomous return,
+          with a PPO policy for autonomous fall recovery during continuous
+          exploration.
         </p>
-        <p>
-          <strong>Key results:</strong> Completed teleoperation-free traversal
-          in a real 3-story building spanning 12.76 m and 6 switchback flights
-          in 167.2 s ascent and 155.0 s descent with pedestrian detouring; cut
-          stair lateral offset by ~66% and per-flight replans by 80%, with 100%
-          arrival across 8 Gazebo tests at 4.5–6.5 cm goal error.
-        </p>
-        <p class="tags">Unitree Go2 · Livox Mid-360 · FAST-LIO2 · Robust ICP · OctoMap · 3D A* · EGO-Planner · PPO</p>
-        <figure class="project-media experience-media">
-          <video autoplay loop muted playsinline controls preload="metadata" poster="./assets/quadruped-real-3dnav-poster.jpg" aria-label="Real-robot 3D autonomous navigation demo on Unitree Go2">
-            <source src="./assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Real-robot 3D autonomous navigation demo on Unitree Go2 at 4x speed: multi-floor stair climbing on the left, close-range pedestrian detour with autonomous descent on the right.</figcaption>
-        </figure>
+        <p class="tags">FAST-LIO · OctoMap · 3D A* · EGO-Planner · PPO · Quadruped Robot</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="./assets/quadruped-demo-16-21.gif" alt="Quadruped robot navigation demo showing simulation, mapping, and planning views" loading="lazy" />
@@ -223,6 +287,44 @@
     <section id="experience">
       <h2>Experience</h2>
       <hr class="sec-rule" />
+
+      <div class="entry-row">
+        <div class="company-logo">
+          <img src="./assets/xiaohuanggou-logo.png" alt="Shenzhen Xiaohuanggou Intelligent Technology Co., Ltd. logo" />
+        </div>
+        <div class="entry-body">
+          <h3>Shenzhen Xiaohuanggou Intelligent Technology Co., Ltd.</h3>
+          <p><strong>Lead R&amp;D Engineer, 3D Navigation</strong></p>
+          <p>
+            Leading real-robot 3D autonomous navigation R&amp;D on Unitree Go2
+            with a tilted Livox Mid-360 LiDAR, serving clients across Shenzhen,
+            Beijing, Shandong, Hong Kong, and Dubai. Built a ROS 2 / ROS 1
+            Docker cross-container localization and navigation loop addressing
+            long-corridor and geometric degeneracy via prior-map Huber
+            robust-kernel ICP, Hessian degeneracy gating, and FAST-LIO2
+            real-time deskewed point-cloud synchronization; decoupled clean
+            localization maps from directional OctoMap inflation to preserve
+            narrow doorways, paired with 3D A* staircase centerline guidance,
+            coupled flat/stair gait switching, a 20 Hz LiDAR-only safety guard
+            with local detouring, and a Web 3D calibration and control console.
+          </p>
+          <p>
+            <strong>Key results:</strong> Completed teleoperation-free traversal
+            in a real 3-story building spanning 12.76 m and 6 switchback flights
+            in 167.2 s ascent and 155.0 s descent with close-range pedestrian
+            detouring; cut stair lateral offset by ~66% and per-flight replans
+            by 80%, with 100% arrival across 8 Gazebo tests at 4.5–6.5 cm goal
+            error.
+          </p>
+          <p class="entry-meta">2026 - Present</p>
+          <figure class="project-media experience-media">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="./assets/quadruped-real-3dnav-poster.jpg" aria-label="Real-robot 3D autonomous navigation demo on Unitree Go2">
+              <source src="./assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Real-robot 3D autonomous navigation demo for Xiaohuanggou Intelligent Technology at 4x speed: multi-floor stair climbing on the left, close-range pedestrian detour with autonomous descent on the right.</figcaption>
+          </figure>
+        </div>
+      </div>
 
       <div class="entry-row">
         <div class="entry-logo university-seal">
@@ -286,12 +388,12 @@
       <hr class="sec-rule" />
       <ul class="news-list">
         <li><span class="news-date">2026.12</span> Won National Third Prize in the 2026 AIC Autonomous Visual Planning Competition Finals with a monocular-only 30 Hz C++17 and RDK X5 BPU ROS 2 vehicle system.</li>
-        <li><span class="news-date">2026.12</span> Completed multi-floor Active 2DGS benchmark reaching 86.7% all-floor completion, 21.95 dB PSNR, 1.80 GB VRAM, and 40 Hz control alongside GPU-vectorized monotonic ramp-fit Sim-to-Real unification on Unitree Go2 and Odin1.</li>
+        <li><span class="news-date">2026.12</span> Completed multi-floor Active 2DGS benchmark reaching 86.7% all-floor completion, 21.95 dB PSNR, 1.80 GB VRAM, and 40 Hz control alongside real-robot cross-floor validation on Unitree Go2 and Odin1.</li>
         <li><span class="news-date">2026.12</span> Completed real-robot 3D multi-floor autonomous navigation verification on Unitree Go2 across a 3-story building spanning 12.76 m and 6 switchback flights, finishing continuous ascent in 167.2 s and descent in 155.0 s with LiDAR-only pedestrian avoidance.</li>
-        <li><span class="news-date">2026.08</span> Received the Bronze Award in the Shenzhen Technology University round of the China International College Students’ Innovation Competition (2026) as a team member of the “Zero-Lash Smart Grasping” project.</li>
+        <li><span class="news-date">2026.08</span> Received the Bronze Award in the 2026 China International College Students’ Innovation Competition SZTU round for the “Zero-Lash Smart Grasping” project.</li>
         <li><span class="news-date">2026.07</span> Started a research assistant / visiting scholar experience at Southern University of Science and Technology on robot olfactory navigation and acoustic navigation.</li>
         <li><span class="news-date">2026.04</span> Developed an integrated quadruped robot autonomy pipeline for 3D mapping, risk-aware planning, hazard-source search and localization, and autonomous return.</li>
-        <li><span class="news-date">2025</span> Received National First Prize in the RAICOM Robotics Developer Competition, Intelligent Reconnaissance track, as team captain.</li>
+        <li><span class="news-date">2025</span> Received National First Prize in the RAICOM Robotics Developer Competition, Intelligent Reconnaissance track.</li>
         <li><span class="news-date">2025</span> Completed a ROS-based autonomous logistics vehicle project with perception-planning integration.</li>
       </ul>
     </section>
@@ -321,9 +423,9 @@
       <h2>Skills</h2>
       <hr class="sec-rule" />
       <ul class="compact-list">
-        <li><strong>Robot software &amp; platforms:</strong> ROS 1 Noetic, ROS 2 Humble, Docker dual-container deployment, Gazebo, Ignition Gazebo, Isaac Sim, Habitat-Sim, Unitree Go2, Livox Mid-360, Odin1 RGB-D, RDK X5 BPU.</li>
-        <li><strong>Algorithms:</strong> Real-time 2DGS / 3DGS active mapping, FAST-LIO2, robust ICP, OctoMap, Tomogram, 3D A*, EGO-Planner, DWA, PPO reinforcement learning, INT8 YOLOv8, OpenCV, multi-sensor fusion.</li>
-        <li><strong>Programming &amp; systems:</strong> C++17, Python, PyTorch, CUDA, Linux, STM32 basics, Sim-to-Real hardware integration.</li>
+        <li><strong>Robot software &amp; platforms:</strong> ROS 1 Noetic, ROS 2 Humble, Docker cross-container deployment, Gazebo, Ignition Gazebo, Isaac Sim, Habitat-Sim, Unitree Go2, Livox Mid-360, Odin1 RGB-D, RDK X5 BPU.</li>
+        <li><strong>Algorithms:</strong> Real-time 2DGS / 3DGS active mapping, FAST-LIO2, Robust ICP, OctoMap, 3D A*, EGO-Planner, DWA, PPO reinforcement learning, INT8 YOLOv8, OpenCV, multi-sensor fusion.</li>
+        <li><strong>Programming &amp; systems:</strong> C++17, Python, PyTorch, CUDA, Linux, Web 3D visualization console, STM32 basics, Sim-to-Real hardware integration.</li>
       </ul>
     </section>
 

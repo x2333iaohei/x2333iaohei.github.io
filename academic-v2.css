@@ -370,6 +370,65 @@ section h3 {
   object-fit: contain;
 }
 
+.bench-table-wrap {
+  margin: 10px 0 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+
+.bench-table th,
+.bench-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bench-table th {
+  background: #f3f6fa;
+  color: var(--text);
+  font-weight: bold;
+  border-bottom: 1.5px solid #c3cdd9;
+}
+
+.bench-table th:first-child,
+.bench-table td:first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 190px;
+}
+
+.bench-table tbody tr.bench-ours {
+  background: #f5f9ff;
+}
+
+.bench-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bench-table .bench-sub {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.bench-caption {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.48;
+}
+
 .awards-list {
   list-style: none;
   padding: 0;

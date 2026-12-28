@@ -68,42 +68,108 @@
         <p class="entry-meta">2026.11 - 至今 · 课题负责人 / 第一作者 · IROS 2027 / IEEE RA-L 准备投稿</p>
         <p class="pub-title">未知多层楼宇实时跨楼层 Active 2DGS 主动建图与自主探索</p>
         <p>
-          面向无先验地图的多层室内重建，搭建跨楼层实时 Active 2DGS 与拓扑探索闭环框架；面向 Unitree Go2 与 Odin1 实机设计 GPU 向量化单调斜坡楼梯判别器，消除落地窗台与家具引起的假楼梯误判。
+          面向无先验地图的未知多层建筑，研发四足机器人实时跨楼层 Active 2DGS 主动建图与自主探索系统，并在 Unitree Go2 与 Odin1 实机上完成跨楼层验证，消除落地窗台与杂物引起的假楼梯误判，100% 保留真实双层楼梯连通。
         </p>
         <p>
-          <strong>关键指标：</strong>6 栋 MP3D 多层基准中核心 5 栋全楼层到达率 86.7%，同期基线 ActiveSplat 与 TRACE 为 0%；精修 PSNR 21.95 dB 领先最强基线 8.58 dB，峰值显存 1.80 GB，控制环 40 Hz；实机窗台假楼梯清零并 100% 保留真实双层楼梯连通。
+          <strong>关键指标：</strong>在 6 栋 MP3D 多层场景中对比清华大学 AIR 与北京理工大学 IEEE RA-L 2025 工作 ActiveSplat、香港大学 RSS 2025 工作 GauSS-MI 及约翰斯·霍普金斯大学与宾夕法尼亚大学 TRACE，核心 5 栋全楼层到达率达 86.7%，PSNR 达 21.95 dB 领先最强基线 8.58 dB，Peak VRAM 仅 1.80 GB，控制闭环 40 Hz。
         </p>
-        <p class="tags">Active 2DGS · Tomogram · 跨楼层探索 · PyTorch/CUDA · Unitree Go2 · Odin1</p>
+        <div class="bench-table-wrap">
+          <table class="bench-table" aria-label="MP3D 多层建筑 Active 2DGS 仿真对比结果">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>All-Floor ↑</th>
+                <th>NC&lt;5cm ↑</th>
+                <th>PSNR ↑</th>
+                <th>SSIM ↑</th>
+                <th>Depth L1 ↓</th>
+                <th>Hole ↓</th>
+                <th>TSDF F5 ↑</th>
+                <th>VRAM ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bench-ours">
+                <td><strong>Ours · 120°/6m</strong><span class="bench-sub">本方法 · 固定前视配置</span></td>
+                <td><strong>86.67%</strong></td>
+                <td><strong>79.99%</strong></td>
+                <td><strong>21.95 dB</strong></td>
+                <td><strong>0.691</strong></td>
+                <td><strong>17.08 cm</strong></td>
+                <td>9.07%</td>
+                <td><strong>65.46%</strong></td>
+                <td>1.80 GB</td>
+              </tr>
+              <tr class="bench-ours">
+                <td><strong>Ours · 90°/4m</strong><span class="bench-sub">本方法 · 对齐基线 FOV 与量程</span></td>
+                <td><strong>86.67%</strong></td>
+                <td>75.09%</td>
+                <td>21.73 dB</td>
+                <td>0.688</td>
+                <td>18.99 cm</td>
+                <td><strong>8.40%</strong></td>
+                <td>62.54%</td>
+                <td>1.77 GB</td>
+              </tr>
+              <tr>
+                <td>ActiveSplat<span class="bench-sub">清华大学 AIR &amp; 北京理工大学 · IEEE RA-L 2025</span></td>
+                <td>0.00%</td>
+                <td>42.13%</td>
+                <td>13.37 dB</td>
+                <td>0.417</td>
+                <td>59.08 cm</td>
+                <td>31.17%</td>
+                <td>37.98%</td>
+                <td>3.81 GB</td>
+              </tr>
+              <tr>
+                <td>GauSS-MI<span class="bench-sub">香港大学 HKU · RSS 2025</span></td>
+                <td>23.33%</td>
+                <td>42.30%</td>
+                <td>11.84 dB</td>
+                <td>0.568</td>
+                <td>72.38 cm</td>
+                <td>38.10%</td>
+                <td>17.07%</td>
+                <td><strong>1.09 GB</strong></td>
+              </tr>
+              <tr>
+                <td>TRACE<span class="bench-sub">约翰斯·霍普金斯大学 &amp; 宾夕法尼亚大学 · arXiv 2026</span></td>
+                <td>0.00%</td>
+                <td>31.32%</td>
+                <td>11.66 dB</td>
+                <td>0.316</td>
+                <td>81.81 cm</td>
+                <td>53.43%</td>
+                <td>40.23%</td>
+                <td>3.05 GB</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="bench-caption">Core-5 MP3D 多层住宅 30 局统一基准测试结果，基于全建筑未见视角与 2 cm TSDF 网格评测；论文尚未投稿，具体算法细节与源码将在投稿后公开。</p>
+        </div>
+        <p class="tags">Active 2DGS · Multi-Floor Exploration · PyTorch / CUDA · Unitree Go2 · Odin1</p>
       </article>
 
       <article class="pub-item">
         <p class="entry-meta">2026.11 - 2026.12 · 核心算法与控制 · 全国三等奖</p>
         <p class="pub-title">2026 AIC 智能车视觉规划赛全国总决赛 · 纯单目与 RDK X5 BPU 实车系统</p>
         <p>
-          在无雷达纯单目约束下基于地瓜派 RDK X5 与 ROS 2 Humble 搭建阿克曼实车系统，解耦 30 Hz C++17 视觉循迹避障主循环与 BPU INT8 YOLOv8s 异步推理，并通过五级 CmdMux 总线仲裁消除抢舵。
+          在无 LiDAR 纯单目约束下基于地瓜派 RDK X5 与 ROS 2 Humble 搭建 Ackermann 实车系统，解耦 30 Hz C++17 视觉循迹与 Homography 避障主循环和 BPU INT8 YOLOv8s 异步推理，通过 5 级 CmdMux 仲裁消除抢舵。
         </p>
         <p>
           <strong>关键成果：</strong>攻克彩字误报、蓝字挖洞、窄弯扫线与 T 口并线难题，岔路图与环岛图实车巡航分别达 0.74 m/s 与 0.67 m/s，获全国总决赛三等奖。
         </p>
-        <p class="tags">ROS 2 Humble · C++17 · RDK X5 BPU · INT8 YOLOv8s · 米制单应性避障 · CmdMux</p>
+        <p class="tags">ROS 2 Humble · C++17 · RDK X5 BPU · INT8 YOLOv8s · Homography · CmdMux</p>
       </article>
 
       <article class="pub-item">
         <p class="entry-meta">2026.04 - 至今 · 项目负责人</p>
-        <p class="pub-title">四足机器人三维跨楼层自主导航与未知环境探索系统</p>
+        <p class="pub-title">四足机器人三维未知环境自主探索与危险源搜索</p>
         <p>
-          基于 Unitree Go2 与前倾 Livox Mid-360 搭建 ROS 2 / ROS 1 跨容器框架，融合 FAST-LIO2 去畸变、Huber 鲁棒核先验定位与退化门控，分离洁净定位底图与安全膨胀规划图；在 3D A* 中嵌入地面支撑约束与楼梯居中引导，解耦 EGO-Planner 平滑与 20 Hz 纯激光安全守卫，支持动态避人、局部绕行、步态自动切换与 PPO 摔倒恢复。配套浏览器端三维控制台，支撑深圳市小黄狗智能科技有限公司 3D 导航业务，客户遍及深圳、北京、山东、香港、迪拜等地。
+          构建面向三维未知环境的四足机器人自主探索与危险源搜索系统，实现自主建图、可通行性与风险代价地图构建、全局与局部路径规划、危险源搜索识别与定位及任务完成后自主返航。系统集成 FAST-LIO、OctoMap、3D A* 与 EGO-Planner 等模块，针对长走廊、弱纹理与几何退化场景中的位姿漂移与定位数据积压问题对 FAST-LIO 链路进行优化，提升定位稳定性与实时处理能力；采用 PPO 强化学习训练机器狗摔倒后自主恢复策略，提升连续探索过程中的运动鲁棒性。
         </p>
-        <p>
-          <strong>实测成果：</strong>在真实三层教学楼高差 12.76 m、6 段折返楼梯中实现无遥控双向穿行，上行 167.2 s、下行 155.0 s 并完成走廊避人；梯内横向偏移降约 66%，单梯重规划降 80%，Gazebo 8 组跨层/窄门用例全通过且误差 4.5–6.5 cm。
-        </p>
-        <p class="tags">Unitree Go2 · Livox Mid-360 · FAST-LIO2 · 鲁棒 ICP · OctoMap · 3D A* · EGO-Planner · PPO</p>
-        <figure class="project-media experience-media">
-          <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/quadruped-real-3dnav-poster.jpg" aria-label="Unitree Go2 真机三维自主导航实拍演示">
-            <source src="../assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Unitree Go2 真机三维跨楼层自主导航 4 倍速实拍演示：左侧为无遥控跨楼层自主爬梯，右侧为走廊近距行人拦截主动绕行与自主下楼。</figcaption>
-        </figure>
+        <p class="tags">FAST-LIO · OctoMap · 3D A* · EGO-Planner · PPO · Quadruped Robot</p>
         <div class="project-media-grid">
           <figure class="project-media">
             <img src="../assets/quadruped-demo-16-21.gif" alt="四足机器人自主导航、建图与规划演示" loading="lazy" />
@@ -118,7 +184,7 @@
 
       <article class="pub-item">
         <p class="entry-meta">2025.09 - 2026.02 · 技术核心成员</p>
-        <p class="pub-title">多自由度水下机器人（ROV）</p>
+        <p class="pub-title">多自由度水下机器人 ROV</p>
         <p>
           搭建基于 ROS 的运动控制与 Sim-to-Real 集成框架，优化 PID/MPC 控制算法，
           并在实物 ROV 上实现深度与航向稳定控制；基于 EKF 完成多传感器融合模块开发、
@@ -145,6 +211,29 @@
     <section id="experience">
       <h2>科研与实践经历</h2>
       <hr class="sec-rule" />
+
+      <div class="entry-row">
+        <div class="company-logo">
+          <img src="../assets/xiaohuanggou-logo.png" alt="深圳市小黄狗智能科技有限公司标志" />
+        </div>
+        <div class="entry-body">
+          <h3>深圳市小黄狗智能科技有限公司</h3>
+          <p><strong>3D 导航业务总研发工程师</strong></p>
+          <p>
+            负责四足机器人真机三维自主导航全栈研发与商业化落地，客户遍及深圳、北京、山东、香港、迪拜等地。基于 Unitree Go2 与前倾 Livox Mid-360 搭建 ROS 2 / ROS 1 Docker 跨容器定位与导航闭环：针对长走廊与几何退化场景，融合先验地图 Huber 鲁棒核 ICP 精定位、Hessian 退化门控与 FAST-LIO2 实时去畸变点云同步；分离定位底图与 OctoMap 定向安全膨胀规划图，保护窄门通行并拓宽走廊净距；结合 3D A* 地面支撑约束与楼梯中心线引导、平地与楼梯步态速度联动切换，以及 20 Hz LiDAR 安全守卫与局部绕障，并配套 Web 端 3D 标定与控制台。
+          </p>
+          <p>
+            <strong>实测成果：</strong>在真实三层教学楼高差 12.76 m、6 段折返楼梯中实现无遥控双向自主上下楼，上行 167.2 s、下行 155.0 s 并完成走廊近距行人主动绕行；梯内横向偏移降约 66%，单梯重规划降 80%，Gazebo 8 组跨层与窄门用例全通过且误差 4.5–6.5 cm。
+          </p>
+          <p class="entry-meta">2026 - 至今</p>
+          <figure class="project-media experience-media">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="../assets/quadruped-real-3dnav-poster.jpg" aria-label="Unitree Go2 真机三维自主导航实拍演示">
+              <source src="../assets/quadruped-real-3dnav-demo.mp4" type="video/mp4" />
+            </video>
+            <figcaption>小黄狗智能科技四足真机三维自主导航 4 倍速实拍演示：左为无遥控跨楼层自主爬梯，右为走廊近距行人拦截主动绕行与自主下楼。</figcaption>
+          </figure>
+        </div>
+      </div>
 
       <div class="entry-row">
         <div class="entry-logo university-seal">
@@ -186,10 +275,10 @@
         </div>
         <div class="entry-body">
           <h3>广东省派宝机器人有限公司</h3>
-          <p><strong>产品经理（技术向）实习生</strong></p>
+          <p><strong>技术向产品经理实习生</strong></p>
           <p>
             负责机器学习模块的技术选型与落地，采用 TensorFlow 模型实现视觉分类及巡检、避障场景的
-            实时推理；主导路径规划与避障算法集成测试，基于 ROS 处理激光雷达数据与 AMCL 定位，
+            实时推理；主导路径规划与避障算法集成测试，基于 ROS 处理 LiDAR 数据与 AMCL 定位，
             编写技术文档支撑算法迭代与产品交付。
           </p>
           <p class="entry-meta">2026.02 - 2026.03</p>
@@ -252,7 +341,7 @@
         </div>
         <div class="entry-body">
           <h3>深圳技术大学</h3>
-          <p><strong>机器人工程 · 工学学士（在读）</strong></p>
+          <p><strong>机器人工程 · 工学学士在读</strong></p>
           <p>中德智能制造学院</p>
           <p>
             主要课程：机器人学、机器人建模与仿真、自动控制原理、电工电子技术、数字电路、
@@ -273,9 +362,9 @@
       <h2>专业技能</h2>
       <hr class="sec-rule" />
       <ul class="compact-list">
-        <li><strong>机器人软件与平台：</strong>ROS 1 Noetic、ROS 2 Humble、Docker 双容器跨版本部署、Gazebo、Ignition Gazebo、Isaac Sim、Habitat-Sim；Unitree Go2、Livox Mid-360、Odin1 RGB-D、地瓜派 RDK X5 BPU。</li>
-        <li><strong>算法方向：</strong>实时 2DGS / 3DGS 主动建图、FAST-LIO2、鲁棒 ICP、OctoMap、Tomogram、3D A*、EGO-Planner、DWA、PPO 强化学习、INT8 YOLOv8、OpenCV、多传感器融合。</li>
-        <li><strong>编程与工程：</strong>C++17、Python、PyTorch、CUDA、Linux、STM32 基础、仿真到实物系统集成。</li>
+        <li><strong>机器人软件与平台：</strong>ROS 1 Noetic、ROS 2 Humble、Docker 跨容器部署、Gazebo、Ignition Gazebo、Isaac Sim、Habitat-Sim；Unitree Go2、Livox Mid-360、Odin1 RGB-D、地瓜派 RDK X5 BPU。</li>
+        <li><strong>算法方向：</strong>实时 2DGS / 3DGS 主动建图、FAST-LIO2、Robust ICP、OctoMap、3D A*、EGO-Planner、DWA、PPO 强化学习、INT8 YOLOv8、OpenCV、多传感器融合。</li>
+        <li><strong>编程与工程：</strong>C++17、Python、PyTorch、CUDA、Linux、Web 端 3D 可视化交互、STM32 基础、Sim-to-Real 系统集成。</li>
       </ul>
     </section>
 
@@ -289,7 +378,7 @@
         <li><span>第二十七届中国机器人及人工智能大赛全国总决赛无人机空地协同赛项三等奖 <a href="../assets/craic-2025-third-prize.pdf">[证书]</a></span><span class="award-year">2025</span></li>
         <li><span>“学习之星”奖学金一等奖</span><span class="award-year">深圳技术大学</span></li>
         <li><span>“科创之星”奖学金一等奖、二等奖</span><span class="award-year">深圳技术大学</span></li>
-        <li><span>大学英语六级（CET-6）：530 分</span><span class="award-year">英语</span></li>
+        <li><span>大学英语六级 CET-6：530 分</span><span class="award-year">英语</span></li>
       </ul>
     </section>
 
