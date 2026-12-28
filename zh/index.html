@@ -68,26 +68,22 @@
         <p class="entry-meta">2026.11 - 至今 · 课题负责人 / 第一作者 · IROS 2027 / IEEE RA-L 准备投稿</p>
         <p class="pub-title">未知多层楼宇实时跨楼层 Active 2DGS 主动建图与自主探索</p>
         <p>
-          面向无先验地图的多层室内场景，研发四足机器人实时跨楼层主动二维高斯泼溅 Active 2DGS 与拓扑探索闭环系统。
-          面向 Unitree Go2 与固定 -15° Odin1 真机统一部署，提出 GPU 向量化单调斜坡楼梯判别器，消除落地窗台与家具噪点引发的假楼梯误判。
+          面向无先验地图的多层室内重建，搭建跨楼层实时 Active 2DGS 与拓扑探索闭环框架；面向 Unitree Go2 与 Odin1 实机设计 GPU 向量化单调斜坡楼梯判别器，消除落地窗台与家具引起的假楼梯误判。
         </p>
         <p>
-          <strong>关键指标：</strong>在 6 栋 MP3D 多层场景五方法公平基准中，核心 5 栋全楼层到达率达到 86.7%，同期基线 ActiveSplat 与 TRACE 均为 0%；
-          精修 PSNR 达到 21.95 dB，领先最强基线 8.58 dB；峰值显存仅 1.80 GB，控制环稳定运行于 40 Hz；实机验证将窗台假楼梯误判清零并完整保留真实双层楼梯连通。
+          <strong>关键指标：</strong>6 栋 MP3D 多层基准中核心 5 栋全楼层到达率 86.7%，同期基线 ActiveSplat 与 TRACE 为 0%；精修 PSNR 21.95 dB 领先最强基线 8.58 dB，峰值显存 1.80 GB，控制环 40 Hz；实机窗台假楼梯清零并 100% 保留真实双层楼梯连通。
         </p>
         <p class="tags">Active 2DGS · Tomogram · 跨楼层探索 · PyTorch/CUDA · Unitree Go2 · Odin1</p>
       </article>
 
       <article class="pub-item">
-        <p class="entry-meta">2026.11 - 2026.12 · 核心算法与控制成员 · 全国三等奖</p>
+        <p class="entry-meta">2026.11 - 2026.12 · 核心算法与控制 · 全国三等奖</p>
         <p class="pub-title">2026 AIC 智能车视觉规划赛全国总决赛 · 纯单目与 RDK X5 BPU 实车系统</p>
         <p>
-          在无激光雷达与深度相机的约束下，基于地瓜派 RDK X5 与 ROS 2 Humble 搭建阿克曼实车系统，将 C++17 视觉循迹与米制地面单应性避障主循环和
-          BPU INT8 YOLOv8s 数字识别异步解耦，并通过五级 CmdMux 总线优先级仲裁消除多模块抢舵。
+          在无雷达纯单目约束下基于地瓜派 RDK X5 与 ROS 2 Humble 搭建阿克曼实车系统，解耦 30 Hz C++17 视觉循迹避障主循环与 BPU INT8 YOLOv8s 异步推理，并通过五级 CmdMux 总线仲裁消除抢舵。
         </p>
         <p>
-          <strong>关键成果：</strong>攻克彩字误报红障、深蓝数字遮挡白路、窄弯后轮扫线与 T 口并线难题，主循环稳定在 30 Hz，
-          岔路图与环岛图实车巡航速度分别达到 0.74 m/s 与 0.67 m/s，获全国总决赛三等奖。
+          <strong>关键成果：</strong>攻克彩字误报、蓝字挖洞、窄弯扫线与 T 口并线难题，岔路图与环岛图实车巡航分别达 0.74 m/s 与 0.67 m/s，获全国总决赛三等奖。
         </p>
         <p class="tags">ROS 2 Humble · C++17 · RDK X5 BPU · INT8 YOLOv8s · 米制单应性避障 · CmdMux</p>
       </article>
@@ -96,16 +92,10 @@
         <p class="entry-meta">2026.04 - 至今 · 项目负责人</p>
         <p class="pub-title">四足机器人三维跨楼层自主导航与未知环境探索系统</p>
         <p>
-          围绕 Unitree Go2 四足机器人，一体化研发多层建筑三维自主导航与未知环境探索系统。基于前倾 Livox Mid-360
-          搭建 ROS 2 与 ROS 1 跨容器框架，融合 FAST-LIO2 点云去畸变、Huber 鲁棒核先验定位与海森退化门控，实现洁净定位底图与
-          安全膨胀规划图分离并在保护窄门通行的前提下拓宽走廊净距；在三维 A* 中嵌入地面支撑约束与楼梯居中引导，将 EGO-Planner
-          轨迹平滑与 20 Hz 纯激光静态减除安全守卫解耦，支持无相机迎面避人、内存临时绕行与进梯前步态自动切换，并同步完成未知环境
-          风险感知前沿探索及 PPO 摔倒自主恢复策略。该导航方案配套浏览器端三维标定控制台，作为技术合作方案支撑深圳市小黄狗智能科技有限公司 3D 导航业务，客户遍及深圳、北京、山东、香港、迪拜等地。
+          基于 Unitree Go2 与前倾 Livox Mid-360 搭建 ROS 2 / ROS 1 跨容器框架，融合 FAST-LIO2 去畸变、Huber 鲁棒核先验定位与退化门控，分离洁净定位底图与安全膨胀规划图；在 3D A* 中嵌入地面支撑约束与楼梯居中引导，解耦 EGO-Planner 平滑与 20 Hz 纯激光安全守卫，支持动态避人、局部绕行、步态自动切换与 PPO 摔倒恢复。配套浏览器端三维控制台，支撑深圳市小黄狗智能科技有限公司 3D 导航业务，客户遍及深圳、北京、山东、香港、迪拜等地。
         </p>
         <p>
-          <strong>关键实测成果：</strong>在垂直高差 12.76 m、包含 6 段折返楼梯的真实三层教学楼中实现无遥控双向自主上下楼，实拍上行耗时 167.2 s、下行耗时 155.0 s，
-          并完成走廊迎面行人绕行；6 段楼梯居中横向偏移降低约 66%，单梯段重规划减少 80%，Gazebo 8 组跨层与窄门用例全部到达且终点误差在 4.5 至 6.5 cm 之间；
-          在 OINET 40 组稀疏探索对照实验中路径缩短 26.7%、近障暴露由 76.94% 降至 21.63%。
+          <strong>实测成果：</strong>在真实三层教学楼高差 12.76 m、6 段折返楼梯中实现无遥控双向穿行，上行 167.2 s、下行 155.0 s 并完成走廊避人；梯内横向偏移降约 66%，单梯重规划降 80%，Gazebo 8 组跨层/窄门用例全通过且误差 4.5–6.5 cm。
         </p>
         <p class="tags">Unitree Go2 · Livox Mid-360 · FAST-LIO2 · 鲁棒 ICP · OctoMap · 3D A* · EGO-Planner · PPO</p>
         <figure class="project-media experience-media">
@@ -293,10 +283,10 @@
       <h2>荣誉与证书</h2>
       <hr class="sec-rule" />
       <ul class="awards-list">
-        <li><span>2026 AIC 智能车视觉规划赛全国总决赛三等奖 · 核心算法与控制成员</span><span class="award-year">2026.12</span></li>
-        <li><span>中国国际大学生创新大赛（2026）深圳技术大学校内赛铜奖 — “零隙智抓—基于空程传动与 Semi-Peaucellier 机构的直线平夹自适应机器人手”（团队成员） <a href="../assets/zero-lash-2026-bronze.pdf">[证书]</a></span><span class="award-year">2026.08</span></li>
-        <li><span>睿抗机器人开发者大赛（RAICOM）全国总决赛智能侦察赛项一等奖（队长） <a href="../assets/raicom-2025-first-prize.jpg">[证书]</a></span><span class="award-year">2025</span></li>
-        <li><span>第二十七届中国机器人及人工智能大赛全国总决赛机器人任务挑战赛（无人机空地协同）三等奖 <a href="../assets/craic-2025-third-prize.pdf">[证书]</a></span><span class="award-year">2025</span></li>
+        <li><span>2026 AIC 智能车视觉规划赛全国总决赛三等奖</span><span class="award-year">2026.12</span></li>
+        <li><span>2026 中国国际大学生创新大赛深圳技术大学校内赛铜奖 — “零隙智抓” <a href="../assets/zero-lash-2026-bronze.pdf">[证书]</a></span><span class="award-year">2026.08</span></li>
+        <li><span>睿抗机器人开发者大赛全国总决赛智能侦察赛项一等奖 <a href="../assets/raicom-2025-first-prize.jpg">[证书]</a></span><span class="award-year">2025</span></li>
+        <li><span>第二十七届中国机器人及人工智能大赛全国总决赛无人机空地协同赛项三等奖 <a href="../assets/craic-2025-third-prize.pdf">[证书]</a></span><span class="award-year">2025</span></li>
         <li><span>“学习之星”奖学金一等奖</span><span class="award-year">深圳技术大学</span></li>
         <li><span>“科创之星”奖学金一等奖、二等奖</span><span class="award-year">深圳技术大学</span></li>
         <li><span>大学英语六级（CET-6）：530 分</span><span class="award-year">英语</span></li>
